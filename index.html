@@ -31,14 +31,11 @@
       padding: 20px;
       overflow: hidden;
       position: relative;
-      /* Nền bầu trời đêm Anime mặc định. Nếu muốn dùng ảnh nền khác, bỏ comment dòng background-image bên dưới và dán link ảnh vào */
       background: radial-gradient(circle at 75% 20%, #2d1457 0%, #120c2b 45%, #070814 100%);
-      /* background-image: url('DÁN_LINK_ẢNH_NỀN_ANIME_VÀO_ĐÂY'); */
       background-size: cover;
       background-position: center;
     }
 
-    /* Canvas hiệu ứng nền Anime (mưa sao băng, trăng khuyết, hoa anh đào & thành phố đêm) */
     #anime-bg {
       position: fixed;
       inset: 0;
@@ -48,7 +45,6 @@
       pointer-events: none;
     }
 
-    /* Lớp phủ tạo chiều sâu neon */
     .overlay-glow {
       position: fixed;
       inset: 0;
@@ -80,7 +76,6 @@
       transform-style: preserve-3d;
     }
 
-    /* Viền sáng chạy quanh thẻ */
     .profile-card::before {
       content: "";
       position: absolute;
@@ -100,7 +95,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Khung Avatar Anime nam cực ngầu */
     .avatar-wrap {
       position: relative;
       width: 138px;
@@ -138,7 +132,6 @@
       display: block;
     }
 
-    /* Chấm trạng thái Online */
     .status-dot {
       position: absolute;
       bottom: 8px;
@@ -151,7 +144,6 @@
       box-shadow: 0 0 12px #22ff88;
     }
 
-    /* Tag 2k9 */
     .badge {
       display: inline-block;
       padding: 5px 14px;
@@ -177,7 +169,6 @@
       margin-bottom: 10px;
     }
 
-    /* Dòng giới thiệu */
     .bio-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -204,7 +195,6 @@
       color: #b5bddc;
     }
 
-    /* Nút mạng xã hội */
     .links {
       display: flex;
       flex-direction: column;
@@ -282,6 +272,114 @@
       letter-spacing: 0.8px;
     }
 
+    /* Thanh nhắc chạm màn hình bật nhạc */
+    .tap-hint {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(14, 16, 34, 0.85);
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      color: #e6fbff;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+      animation: pulseHint 1.8s ease-in-out infinite;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .tap-hint.hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(14px);
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { box-shadow: 0 0 14px rgba(0, 240, 255, 0.25); }
+      50% { box-shadow: 0 0 26px rgba(184, 41, 255, 0.55); }
+    }
+
+    /* Nút điều khiển nhạc góc trên bên phải */
+    .music-pill {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(14, 16, 34, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .music-pill:hover {
+      transform: scale(1.04);
+      border-color: var(--neon-cyan);
+    }
+
+    .music-pill.playing {
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      display: block;
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--neon-cyan);
+      transition: height 0.2s ease;
+    }
+
+    .music-pill.playing .eq-bars span {
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .music-pill.playing .eq-bars span:nth-child(2) {
+      animation-delay: 0.2s;
+      background: var(--neon-purple);
+    }
+    .music-pill.playing .eq-bars span:nth-child(3) {
+      animation-delay: 0.4s;
+      background: var(--neon-pink);
+    }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* Trình phát YouTube ẩn nhưng vẫn giữ kích thước hợp lệ để trình duyệt cho phép phát nhạc */
+    .yt-hidden {
+      position: fixed;
+      bottom: -300px;
+      left: -300px;
+      width: 240px;
+      height: 160px;
+      opacity: 0.001;
+      pointer-events: none;
+    }
+
     @media (max-width: 480px) {
       .profile-card {
         padding: 30px 20px 26px;
@@ -289,23 +387,41 @@
       .name {
         font-size: 24px;
       }
+      .music-pill {
+        top: 12px;
+        right: 12px;
+        font-size: 11.5px;
+        padding: 8px 12px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Nền Anime động -->
   <canvas id="anime-bg"></canvas>
   <div class="overlay-glow"></div>
+
+  <!-- Nút bật / tắt nhạc -->
+  <button class="music-pill" id="musicBtn" type="button" aria-label="Bật hoặc tắt nhạc nền">
+    <div class="eq-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span id="musicLabel">Nhạc: Tắt</span>
+  </button>
+
+  <!-- Gợi ý chạm màn hình -->
+  <div class="tap-hint" id="tapHint">🎵 Chạm vào bất kỳ đâu để bật nhạc</div>
+
+  <!-- Khung phát nhạc YouTube ẩn -->
+  <div class="yt-hidden">
+    <div id="yt-player"></div>
+  </div>
 
   <!-- Thẻ Profile -->
   <main class="profile-card" id="card">
     <div class="avatar-wrap">
       <div class="avatar-inner">
-        <!--
-          AVATAR ANIME NAM CỰC NGẦU (tích hợp sẵn, không bao giờ bị lỗi link ảnh).
-          Nếu bạn muốn thay bằng ảnh khác, xóa thẻ <svg>...</svg> bên dưới và thay bằng:
-          <img src="DÁN_LINK_ẢNH_AVATAR_CỦA_BẠN" alt="Khánh 2k9" />
-        -->
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avatar Anime Nam">
           <defs>
             <radialGradient id="avtBg" cx="50%" cy="35%" r="68%">
@@ -330,59 +446,36 @@
               </feMerge>
             </filter>
           </defs>
-
-          <!-- Nền sau nhân vật & hào quang -->
           <rect width="200" height="200" fill="url(#avtBg)" />
           <circle cx="100" cy="84" r="58" fill="none" stroke="url(#neonTrim)" stroke-width="2" opacity="0.55" />
           <circle cx="100" cy="84" r="46" fill="#00f0ff" opacity="0.08" />
-
-          <!-- Tóc sau gai góc -->
           <path d="M46 112 L34 90 L52 84 L40 58 L64 56 L58 34 L86 42 L100 22 L114 42 L142 34 L136 56 L160 58 L148 84 L166 90 L154 112 L145 142 L55 142 Z" fill="#090b18" />
-
-          <!-- Cổ & Vai áo khoác cổ cao -->
           <path d="M87 134 L87 158 L113 158 L113 134 Z" fill="#e6c3b3" />
           <path d="M87 136 Q100 148 113 136 L113 147 Q100 155 87 147 Z" fill="#c79e8d" opacity="0.7" />
           <path d="M36 205 C44 162, 66 150, 84 148 L100 172 L116 148 C134 150, 156 162, 164 205 Z" fill="#101326" />
-          <!-- Cổ áo dựng phong cách cyberpunk -->
           <path d="M68 152 L80 132 L100 164 L120 132 L132 152 L114 176 L100 184 L86 176 Z" fill="#181d3a" stroke="url(#neonTrim)" stroke-width="2" />
           <path d="M100 164 L100 205" stroke="#00f0ff" stroke-width="1.5" opacity="0.65" />
-
-          <!-- Khuôn mặt góc cạnh chuẩn Anime -->
           <path d="M67 82 C67 60, 133 60, 133 82 C133 110, 122 128, 100 142 C78 128, 67 110, 67 82 Z" fill="#f4d7c8" />
-          <!-- Bóng đổ dưới tóc mái -->
           <path d="M68 82 C85 92, 115 92, 132 82 L132 70 L68 70 Z" fill="#d8b09e" opacity="0.6" />
-
-          <!-- Lông mày sắc bén -->
           <path d="M73 91 L93 95" stroke="#0d1021" stroke-width="3" stroke-linecap="round" />
           <path d="M127 91 L107 95" stroke="#0d1021" stroke-width="3" stroke-linecap="round" />
-
-          <!-- Đôi mắt Anime phát sáng cực ngầu -->
           <g filter="url(#eyeGlow)">
-            <!-- Mắt trái -->
             <path d="M74 97 Q84 94 93 99 Q84 105 74 97 Z" fill="#ffffff" />
             <ellipse cx="84.5" cy="99" rx="4.2" ry="4.4" fill="#00f0ff" />
             <circle cx="84.5" cy="99" r="2" fill="#081326" />
             <circle cx="82.8" cy="97.2" r="1.2" fill="#ffffff" />
             <path d="M73 96 Q84 92 94 99" fill="none" stroke="#090b18" stroke-width="2.6" stroke-linecap="round" />
-
-            <!-- Mắt phải -->
             <path d="M126 97 Q116 94 107 99 Q116 105 126 97 Z" fill="#ffffff" />
             <ellipse cx="115.5" cy="99" rx="4.2" ry="4.4" fill="#00f0ff" />
             <circle cx="115.5" cy="99" r="2" fill="#081326" />
             <circle cx="113.8" cy="97.2" r="1.2" fill="#ffffff" />
             <path d="M127 96 Q116 92 106 99" fill="none" stroke="#090b18" stroke-width="2.6" stroke-linecap="round" />
           </g>
-
-          <!-- Mũi & Nụ cười nhếch mép tự tin -->
           <path d="M100 104 L98.5 113 L101.5 114" fill="none" stroke="#c59987" stroke-width="1.6" stroke-linecap="round" />
           <path d="M91 124 Q101 128 110 121" fill="none" stroke="#7d4f49" stroke-width="2" stroke-linecap="round" />
-
-          <!-- Tóc mái nhọn che trán + highlight neon -->
           <path d="M56 84 C55 46, 78 30, 102 30 C126 30, 147 46, 144 84 L136 96 L133 74 L123 94 L117 70 L105 104 L98 72 L86 98 L81 71 L69 96 L64 78 Z" fill="url(#hairGrad)" />
           <path d="M74 48 Q100 38 128 50" fill="none" stroke="#00f0ff" stroke-width="1.6" opacity="0.45" stroke-linecap="round" />
           <path d="M105 104 L112 76" fill="none" stroke="#c33aff" stroke-width="1.2" opacity="0.55" />
-
-          <!-- Khuyên tai bạc ánh neon -->
           <circle cx="65" cy="112" r="2.5" fill="#00f0ff" />
         </svg>
       </div>
@@ -418,8 +511,115 @@
     <div class="footer-tag">© 2026 KHÁNH 2K9 • DESIGNED WITH ANIME VIBES</div>
   </main>
 
+  <!-- Tải YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+
   <script>
-    // 1. Hiệu ứng nghiêng 3D khi di chuột vào thẻ profile
+    // ================= 1. NHẠC NỀN YOUTUBE (CHẠM BẤT KỲ ĐÂU LÀ BẬT) =================
+    const VIDEO_ID = 'mbngyjgbtxQ';
+    let player = null;
+    let isPlayerReady = false;
+    let isPlaying = false;
+    let userTappedBeforeReady = false;
+    let firstInteractionDone = false;
+
+    const musicBtn = document.getElementById('musicBtn');
+    const musicLabel = document.getElementById('musicLabel');
+    const tapHint = document.getElementById('tapHint');
+
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        musicBtn.classList.add('playing');
+        musicLabel.textContent = 'Đang phát • Remix';
+        tapHint.classList.add('hidden');
+      } else {
+        musicBtn.classList.remove('playing');
+        musicLabel.textContent = 'Nhạc: Tạm dừng';
+      }
+    }
+
+    // Hàm YouTube tự gọi khi API tải xong
+    window.onYouTubeIframeAPIReady = function () {
+      const playerVars = {
+        autoplay: 0,
+        controls: 0,
+        loop: 1,
+        playlist: VIDEO_ID,
+        playsinline: 1,
+        rel: 0
+      };
+      if (window.location.protocol.startsWith('http')) {
+        playerVars.origin = window.location.origin;
+      }
+
+      player = new YT.Player('yt-player', {
+        videoId: VIDEO_ID,
+        playerVars,
+        events: {
+          onReady: () => {
+            isPlayerReady = true;
+            if (userTappedBeforeReady) {
+              playMusic();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              updateMusicUI(true);
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              updateMusicUI(false);
+            } else if (event.data === YT.PlayerState.ENDED) {
+              player.playVideo(); // Tự động lặp lại bài nhạc
+            }
+          },
+          onError: () => {
+            musicLabel.textContent = 'Cần mở qua link web (http)';
+            tapHint.textContent = '⚠️ Hãy đưa file lên web/host để YouTube cho phát nhạc';
+          }
+        }
+      });
+    };
+
+    function playMusic() {
+      if (isPlayerReady && player) {
+        player.unMute();
+        player.setVolume(85);
+        player.playVideo();
+        updateMusicUI(true);
+      } else {
+        userTappedBeforeReady = true;
+        musicLabel.textContent = 'Đang tải nhạc...';
+      }
+    }
+
+    // Chạm hoặc click vào bất kỳ đâu lần đầu -> tự bật nhạc
+    function handleFirstTap() {
+      if (firstInteractionDone) return;
+      firstInteractionDone = true;
+      playMusic();
+    }
+
+    document.addEventListener('click', handleFirstTap, { once: true });
+    document.addEventListener('touchstart', handleFirstTap, { once: true, passive: true });
+
+    // Nút bật/tắt nhạc riêng ở góc trên phải
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      firstInteractionDone = true;
+      if (!isPlayerReady || !player) {
+        userTappedBeforeReady = true;
+        musicLabel.textContent = 'Đang tải nhạc...';
+        return;
+      }
+      if (isPlaying) {
+        player.pauseVideo();
+        updateMusicUI(false);
+      } else {
+        playMusic();
+      }
+    });
+
+    // ================= 2. HIỆU ỨNG NGHIÊNG 3D THẺ PROFILE =================
     const card = document.getElementById('card');
     document.addEventListener('mousemove', (e) => {
       if (window.innerWidth < 768) return;
@@ -431,7 +631,7 @@
       card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
     });
 
-    // 2. Canvas nền Anime: bầu trời sao, sao băng, trăng sáng, thành phố đêm & cánh hoa anh đào bay
+    // ================= 3. CANVAS NỀN ANIME ĐỘNG =================
     const canvas = document.getElementById('anime-bg');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -447,7 +647,6 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // Tạo sao nền
     for (let i = 0; i < 120; i++) {
       stars.push({
         x: Math.random() * width,
@@ -458,7 +657,6 @@
       });
     }
 
-    // Tạo cánh hoa anh đào kiểu anime
     for (let i = 0; i < 28; i++) {
       petals.push({
         x: Math.random() * width,
@@ -484,7 +682,6 @@
 
     function drawCitySilhouette() {
       const baseH = height;
-      ctx.fillStyle = '#070816';
       const buildings = [
         [0.0, 0.16, 0.08], [0.07, 0.24, 0.06], [0.13, 0.14, 0.07],
         [0.20, 0.28, 0.05], [0.25, 0.18, 0.08], [0.34, 0.22, 0.06],
@@ -498,7 +695,6 @@
         ctx.fillStyle = 'rgba(7, 9, 24, 0.92)';
         ctx.fillRect(bx, baseH - bh, bw, bh);
 
-        // Ánh đèn cửa sổ neon
         ctx.fillStyle = 'rgba(0, 240, 255, 0.18)';
         for (let wy = baseH - bh + 12; wy < baseH - 12; wy += 16) {
           for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) {
@@ -513,7 +709,6 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Vẽ vầng trăng Anime
       const moonX = width * 0.82;
       const moonY = height * 0.18;
       const moonGlow = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, 120);
@@ -530,7 +725,6 @@
       ctx.arc(moonX, moonY, 34, 0, Math.PI * 2);
       ctx.fill();
 
-      // Vẽ sao lấp lánh
       stars.forEach((s) => {
         s.alpha += s.speed;
         const opacity = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.75;
@@ -540,7 +734,6 @@
         ctx.fill();
       });
 
-      // Vẽ sao băng
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const st = shootingStars[i];
         const grad = ctx.createLinearGradient(st.x, st.y, st.x + st.len, st.y - st.len * 0.45);
@@ -559,10 +752,8 @@
         if (st.alpha <= 0) shootingStars.splice(i, 1);
       }
 
-      // Vẽ nền thành phố đêm Anime
       drawCitySilhouette();
 
-      // Vẽ cánh hoa anh đào rơi
       petals.forEach((p) => {
         p.x += p.speedX;
         p.y += p.speedY;
